@@ -1,14 +1,17 @@
 Objective
+
 Evaluate Random Forest as a machine learning approach for predicting employee burnout and assessing predictive performance across three mental health datasets. The primary objective is to predict continuous employee Burn Rate using workplace and individual characteristics, while comparing model performance with other regression methods. The supplementary datasets are modeled separately, not merged with the burnout data.
+
 Methodology
 Datasets
 Dataset	File	Target	Task
-Employee Burnout	employee_burnout_cleaned.csv	burn_rate	Regression
-Global Mental Health	global_mental_health_cleaned.csv	has_mental_health_issue	Classification
-Anxiety & Depression	anxiety_depression_cleaned.csv	depression_score	Regression
+Employee Burnout:	employee_burnout_cleaned.csv	burn_rate	Regression
+Global Mental Health:	global_mental_health_cleaned.csv	has_mental_health_issue	Classification
+Anxiety & Depression:	anxiety_depression_cleaned.csv	depression_score	Regression
 
 
 The primary burnout dataset contains 21,626 observations. Its target ranges from 0 to 1. Predictors include mental fatigue, resource allocation, designation, gender, company type, and work-from-home availability.
+
 Model development
 1. Load the cleaned CSV datasets and convert applicable columns to numeric data types.
 2. Separate the target from the predictors. Exclude employee_id and date_of_joining for Employee Burnout.
@@ -16,6 +19,7 @@ Model development
 4. Split each dataset into 80% training and 20% testing using random_state=42. Stratify the classification split by the target.
 5. Train a RandomForestRegressor for continuous targets and a RandomForestClassifier for the categorical target.
 6. Generate predictions on held-out test observations, evaluate performance, and export results and visualizations.
+
 Model configuration
 Parameter	Setting
 Number of trees (n_estimators)	100
@@ -39,6 +43,7 @@ Evaluation metrics
 - MAE: Average absolute difference between actual and predicted values in the target's original units.
 - Accuracy: Proportion of correct class predictions.
 - Balanced accuracy: Average recall across classes, useful when class frequencies are unequal.
+
 Key Findings
 - Employee Burnout: The model explains 89.89% of the variation in burnout rates. Its average absolute prediction error is 0.0484 on the 0–1 scale, demonstrating strong holdout predictive performance.
 - Global Mental Health: Despite 92.15% accuracy, balanced accuracy is only 50%. The classifier predicts the majority class for every test observation, limiting its usefulness.
@@ -55,5 +60,6 @@ Limitations
 - Categorical encoding currently occurs before the split; a training-fitted preprocessing pipeline would strengthen validation hygiene.
 - Additional predictors and independent validation datasets may improve predictive performance and assess applicability beyond the original datasets.
 - Findings represent statistical associations, not causal relationships. Burnout predictions should not be used as clinical diagnoses or punitive employee performance measures.
+
 Conclusion
 Random Forest demonstrated strong predictive performance on the Employee Burnout dataset, explaining 89.89% of the variation in burnout rates with an MAE of 0.0484 and RMSE of 0.0621. It outperformed Multiple Linear Regression on the reported metrics, although Gradient Boosting and the tuned Decision Tree achieved slightly stronger results. The supplementary datasets highlighted the effects of class imbalance and limited predictive signal. Further validation, hyperparameter tuning, and feature importance analysis could strengthen the reliability and interpretability of the model. The findings support exploratory employee well-being analysis, not causal conclusions or individual employment decisions.
